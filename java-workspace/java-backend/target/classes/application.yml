@@ -1,0 +1,66 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# application.yml — Fill in all CHANGE_ME values before starting the server.
+# DO NOT commit this file to git — keep it only on the server.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Server ───────────────────────────────────────────────────────────────────
+server:
+  port: 9092
+
+# ── Spring Framework Settings (do not change) ────────────────────────────────
+# NOTE: Database connectivity is owned entirely by the common Hibernate framework
+# (org.common.db). Configure the DB url/user/password and table names in the
+# common project's config_*.properties — NOT here.
+spring:
+  mail:
+    host: smtppva.prod.com
+    port: 25
+    properties:
+      mail:
+        smtp:
+          auth: false
+          ssl:
+            trust: "*"
+
+# ── Application ──────────────────────────────────────────────────────────────
+app:
+
+  # NOTE: Database settings (db-type, datasource, credentials) have moved to the
+  # common Hibernate framework's config_*.properties. They are no longer here.
+
+  # URLs
+  cors-origin: https://your-prod-domain.com   # frontend URL allowed to call this API
+  prod-url: https://your-prod-domain.com       # used in password reset email links
+
+  # Core StubServer
+  core-server:
+    port: 9093
+    name: StubServer
+
+  # JWT Secrets — use long random strings
+  jwt:
+    access-secret: CHANGE_ME
+    refresh-secret: CHANGE_ME
+    reset-secret: CHANGE_ME
+    access-expires-seconds: 900        # 15 minutes
+    refresh-expires-seconds: 1296000   # 15 days
+    reset-expires-seconds: 900         # 15 minutes
+
+  # File Paths — relative, so the SAME values work on every environment
+  # (only the disk changes, which relative paths ignore).
+  # Resolved against the app's working directory, which must be its own folder
+  # under StubServerPortal/stubServerFrontend/ ; from there ../../stubServer/...
+  # reaches the StubServerCore files. Launch the app with that folder as CWD.
+  server-log-dir: ../../stubServer/stubServerFiles/logs
+  reqresp-log-dir: ../../stubServer/stubServerFiles/logs/reqreslogs
+  dataset-paths: ../../stubServer/stubServerFiles/vsfiles/dataset
+  batch:
+    java-start: ../../stubServer/start.bat
+    java-stop: ../../stubServer/stop.bat
+
+  # Health Check
+  health-api: https://your-prod-domain.com/sbackend/healthCheck
+
+  # Mail
+  mail:
+    from: no-reply@domain.com

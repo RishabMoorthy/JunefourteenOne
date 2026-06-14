@@ -1,0 +1,11 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Intentionally (almost) empty.
+#
+# ALL Java-Backend configuration now lives in the common hibernate
+# config.properties and is loaded into Spring at startup by
+# CommonConfigEnvironmentPostProcessor (see META-INF/spring.factories).
+#
+# Do NOT add configuration here — put it in config.properties instead, so both
+# backends share a single source of truth. Values wrapped as ENC(...) in that
+# file are RSA-decrypted at startup (same mechanism as the DB password).
+# ─────────────────────────────────────────────────────────────────────────────
